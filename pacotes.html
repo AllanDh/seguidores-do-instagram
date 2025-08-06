@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Escolha o Pacote</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #fff176, #ffd54f, #ff4081);
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      background: rgb(20, 13, 19);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 8px 16px rgba(255, 193, 7, 0.2);
+    }
+
+    h1 {
+      color: #dbcfd3;
+    }
+
+    button {
+      background-color: #ff0055;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      color: rgb(19, 16, 19);
+      font-size: 1.1em;
+      margin: 10px 0;
+      cursor: pointer;
+      width: 90%;
+    }
+
+    button:hover {
+      background-color: hsl(341, 34%, 77%);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Escolha o Pacote de Seguidores</h1>
+    <button onclick="selecionarPacote('100')">100 Seguidores - R$5</button>
+    <button onclick="selecionarPacote('500')">500 Seguidores - R$15</button>
+    <button onclick="selecionarPacote('1000')">1000 Seguidores - R$25</button>
+  </div>
+
+  <script>
+    function selecionarPacote(pacote) {
+      localStorage.setItem('instaPacote', pacote);
+      window.location.href = 'pagamento.html';
+    }
+  </script>
+</body>
+</html>

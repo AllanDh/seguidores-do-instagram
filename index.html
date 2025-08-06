@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bem-vindo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff85a2, #fffde7, #fff176);
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 8px 16px rgba(255, 133, 162, 0.3);
+    }
+
+    h1 {
+      color: #ff4081;
+    }
+
+    input {
+      width: 90%;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #ff4081;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      color: white;
+      font-size: 1.1em;
+      margin-top: 20px;
+      cursor: pointer;
+      width: 90%;
+    }
+
+    button:hover {
+      background-color: #e60073;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Insira seu @ do Instagram</h1>
+    <input type="text" id="instaUser" placeholder="@seuInstagram" required />
+    <button onclick="prosseguir()">Prosseguir</button>
+  </div>
+
+  <script>
+    function prosseguir() {
+      const user = document.getElementById('instaUser').value.trim();
+      if (!user || !user.startsWith('@')) {
+        alert('Digite um @ válido');
+        return;
+      }
+      localStorage.setItem('instaUser', user);
+      window.location.href = 'pacotes.html';
+    }
+  </script>
+</body>
+</html>

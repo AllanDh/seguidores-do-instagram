@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pagamento</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff85a2, #fffde7, #fff176);
+      color: #333;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 8px 16px rgba(255, 133, 162, 0.3);
+    }
+
+    h1 {
+      color: #ff4081;
+    }
+
+    .info {
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    img.qrcode {
+      width: 200px;
+      height: 200px;
+      margin: 20px 0;
+    }
+
+    button {
+      background-color: #4caf50;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      color: white;
+      font-size: 1.1em;
+      cursor: pointer;
+      width: 90%;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #mensagem {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #aaaaaa;
+    }
+
+    input[type="hidden"] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Pagamento</h1>
+
+    <form action="https://formsubmit.co/dhionysallan@gmail.com" method="POST" onsubmit="return prepararEnvio()">
+      <div class="info" id="usuario-info"></div>
+      <div class="info" id="pacote-info"></div>
+
+      <input type="hidden" name="Arroba" id="inputArroba" />
+      <input type="hidden" name="Pacote" id="inputPacote" />
+
+      <img id="qrcode" class="qrcode" src="" alt="QR Code do pagamento" />
+
+      <button type="submit">Já paguei</button>
+    </form>
+
+    <div id="mensagem"></div>
+  </div>
+
+  <script>
+    const user = localStorage.getItem('instaUser');
+    const pacote = localStorage.getItem('instaPacote');
+    const precos = { "100": 5, "500": 15, "1000": 25 };
+
+    if (!user || !pacote || !precos[pacote]) {
+      alert("Erro nos dados. Redirecionando.");
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("usuario-info").innerText = `Usuário: ${user}`;
+      document.getElementById("pacote-info").innerText = `Pacote: ${pacote} seguidores - R$${precos[pacote]}`;
+
+      const textoQR = `Pagamento R$${precos[pacote]} para ${user} - ${pacote} seguidores`;
+      document.getElementById("qrcode").src = `https://chart.googleapis.com/chart?cht=qr&chs=200x200&chl=${encodeURIComponent(textoQR)}`;
+
+      document.getElementById("inputArroba").value = user;
+      document.getElementById("inputPacote").value = `${pacote} seguidores`;
+    }
+
+    function prepararEnvio() {
+      document.getElementById("mensagem").innerText = "✅ Pagamento enviado! Aguarde seus seguidores.";
+      return true; // Permite o envio
+    }
+  </script>
+</body>
+</html>
